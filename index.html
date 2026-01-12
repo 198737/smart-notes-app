@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Notes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e9efff;
+    }
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+    .sidebar {
+      width: 250px;
+      background: white;
+      padding: 20px;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+    .sidebar h2 {
+      margin-top: 0;
+    }
+    .content {
+      flex: 1;
+      padding: 40px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="sidebar">
+      <h2>🧠 Smart Notes</h2>
+      <p>Quick search…</p>
+    </div>
+
+    <div class="content">
+      <input type="text" id="title" placeholder="Note Title...">
+      <textarea id="note" rows="8" placeholder="Start typing your thoughts..."></textarea>
+      <button onclick="saveNote()">Save Note</button>
+
+      <div id="output"></div>
+    </div>
+  </div>
+
+  <script>
+    function saveNote() {
+      const title = document.getElementById("title").value;
+      const note = document.getElementById("note").value;
+
+      localStorage.setItem("title", title);
+      localStorage.setItem("note", note);
+
+      document.getElementById("output").innerHTML =
+        "<h3>" + title + "</h3><p>" + note + "</p>";
+    }
+  </script>
+</body>
+</html>
